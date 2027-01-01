@@ -26,3 +26,7 @@ Records stay on this Mac in `~/Library/Application Support/MacVitals/history.jso
 Temperatures come from Apple's built-in sensors, read through calls Apple doesn't document (see `Thermals.swift`). The app is always dark.
 
 Views use observable objects instead of `@State`, because the `@State` macro in recent SDKs needs full Xcode.
+
+## License
+
+[MIT](LICENSE). Free to use, change and share, as long as you keep the copyright notice.
