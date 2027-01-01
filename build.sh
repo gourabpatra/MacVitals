@@ -27,5 +27,7 @@ cat > "$app/Contents/Info.plist" <<'P'
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
 P
+# Debug details hold the folder paths of the Mac that built the app, so leave them out.
+strip -S "$app/Contents/MacOS/MacVitals"
 codesign --force --sign - "$app"
 echo "Built $PWD/$app"
