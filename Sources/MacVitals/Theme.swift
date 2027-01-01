@@ -35,6 +35,10 @@ enum Format {
         ByteCountFormatter.string(fromByteCount: Int64(clamping: bytes), countStyle: .memory)
     }
     static func file(_ bytes: UInt64) -> String {
+        // The system formatter rounds to whole kilobytes, which gave 1.5 KB and 2 KB the same chart label.
+        if (1000..<10_000).contains(bytes) {
+            return (Double(bytes) / 1000).formatted(.number.precision(.fractionLength(0...1))) + " KB"
+        }
         let f = ByteCountFormatter()
         f.countStyle = .file
         f.allowsNonnumericFormatting = false

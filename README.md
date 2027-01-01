@@ -12,16 +12,34 @@ A native Mac app that shows CPU (per core), GPU, temperature, memory, disk, netw
 
 ![The CPU and GPU page: processor facts, a CPU usage chart and one bar per core](docs/cpu-gpu.png)
 
-## Build and install
+## Install
 
-- **Build:** `./build.sh` creates `dist/MacVitals.app`. It needs macOS 14+ and Apple's Command Line Tools (`xcode-select --install`), not Xcode.
-- **Install:** `./install.sh` builds, checks the readings and replaces the copy in Applications.
-- **Run:** open `dist/MacVitals.app`, or drag it to Applications first.
-- **Check the readings:** `dist/MacVitals.app/Contents/MacOS/MacVitals --self-check`
+You need macOS 14 or later and Apple's Command Line Tools (`xcode-select --install`). You don't need Xcode.
+
+```
+git clone https://github.com/gourabpatra/MacVitals.git
+cd MacVitals
+./install.sh
+```
+
+This builds the app, checks its readings, puts it in Applications and opens it. If you already have MacVitals there, it is replaced.
+
+**If you downloaded a ready-built copy instead,** macOS blocks it the first time, because the app isn't notarized by Apple. To open it:
+
+1. Try to open MacVitals, then close the warning.
+2. Go to **System Settings > Privacy & Security**, scroll down and click **Open Anyway**.
+3. Confirm. You only need to do this once for each copy you download.
+
+## Good to know
+
+- **Temperatures have only been tested on an M5 Pro.** Other Apple chips name their sensors differently, so some readings may be missing or grouped differently. Macs with Intel chips probably won't show a chip temperature. If yours looks wrong, please open an issue with the output of the self-check below.
+- **History** is recorded only while the app is running. Closing the window leaves it in the menu bar; quit from there. Records stay on your Mac in `~/Library/Application Support/MacVitals/history.jsonl`.
+
+## For developers
+
+- **Build only:** `./build.sh` creates `dist/MacVitals.app`.
+- **Self-check:** `dist/MacVitals.app/Contents/MacOS/MacVitals --self-check` tests the readings and lists every sensor.
 - **Draw every page to PNG:** `dist/MacVitals.app/Contents/MacOS/MacVitals --snapshot <folder>`
-
-History is recorded only while the app is running. Closing the window leaves it in the menu bar; quit from there.
-Records stay on this Mac in `~/Library/Application Support/MacVitals/history.jsonl`.
 
 Temperatures come from Apple's built-in sensors, read through calls Apple doesn't document (see `Thermals.swift`). The app is always dark.
 

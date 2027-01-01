@@ -1,5 +1,4 @@
 .build/
 dist/
 .DS_Store
-backup-1.0/
 build-log.txt

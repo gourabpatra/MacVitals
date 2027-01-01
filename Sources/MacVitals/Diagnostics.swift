@@ -35,6 +35,9 @@ enum SelfCheck {
         let processes = ProcessSampler.sample()
         check("processes", processes.contains { $0.id == 1 } && processes.contains { $0.id == getpid() }, "\(processes.count)")
 
+        let labels = [500.0, 1000, 1500, 2000, 2500, 10_000].map(Format.rate)
+        check("chart labels", Set(labels).count == labels.count, labels.joined(separator: ", "))
+
         // History: minute grouping, saving, reloading, expiry and bucketing, in a temporary file.
         let file = FileManager.default.temporaryDirectory.appendingPathComponent("macvitals-\(UUID().uuidString).jsonl")
         defer { try? FileManager.default.removeItem(at: file) }
